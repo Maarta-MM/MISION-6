@@ -1,4 +1,4 @@
-const URL_FAVORITAS = "http://localhost:3001/resenas"
+const URL_FAVORITAS = "http://localhost:3001/resenas";
 
 export async function agregarResena(datos) {
     const respuesta = await fetch(URL_FAVORITAS, {
