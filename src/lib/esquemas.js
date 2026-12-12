@@ -1,17 +1,5 @@
 import {z} from "zod";
 
-export const esquemaRegistro = z.object({
-    usuario: z.string()
-        .min(5, "El usuario debe tener mínimo 5 caracteres")
-        .max(20, "El usuario no puede tener más de 20 caracteres"),
-    contrasena: z.string().min(5, "La contraseña debe tener mínimo 5 caracteres"),
-});
-
-export const esquemaLogin = z.object({
-    usuario: z.string().min(1, "Escribe tu usuario"),
-    contrasena: z.string().min(1, "Escribe tu contrseña"),
-});
-
 export const esquemaResena = z.object({
     idItem: z.string().min(1),
     tipo: z.enum(["song", "album"]), //solo puede ser uno de estos dos
