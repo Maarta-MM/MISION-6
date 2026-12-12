@@ -1,5 +1,10 @@
 import {z} from "zod";
 
+export const esquemaBusqueda = z.object({
+    termino: z.string().trim().min(1, "Busca algo"),
+    tipo: z.enum(["cancion", "album", "artista"]),
+});
+
 export const esquemaResena = z.object({
     autor: z.string().trim()
         .min(2, "El nombre del autor debe tener mínimo 2 caracteres")
