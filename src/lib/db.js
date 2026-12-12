@@ -1,13 +1,32 @@
-import {promises as fs} from "fs";
+const URL_FAVORITAS = "http://localhost:3001/resenas"
 
-const DB_PATH = "data/db.json";
+export async function agregarResena(datos) {
+    const respuesta = await fetch(URL_FAVORITAS, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(datos)
+    });
 
-export async function readDb() {
-    const raw = await fs.readFile(DB_PATH, "utf-8");
-    return JSON.parse(raw); //vuelve json el texto
+    if(!respuesta.ok){
+        throw new Error("No se pudo guardar la reseña");
+    }
+
+    return await respuesta.json();
 }
 
-export async function writeDb(data){
-    //stringify vuelve string el json, convierte dato sin filtro (null), con 2 espacios de sangria
-    await fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), "utf-8"); 
+export async function obtenerResenas() {
+    //cache: pide los datos frescos cada peticion, asi no despliega reseñas antiguas
+    const respuesta = await fetch(URL_FAVORITAS, {cache: "no-store"}); 
+    if (!respuesta.ok) throw new Error("No se pudieron cargar las reseñas");
+    return await respuesta.json();
+}
+
+export async function obtenerResenasItem(idItem) {
+    const todas = await obtenerResenas();
+    return todas.filter((r) => r.idItem === idItem);
+}
+
+export async function obtenerResenasAutor(autor){
+    const todas = await obtenerResenas();
+    return todas.filter((r) => r.autor.toLowerCase() === autor.toLowerCase());
 }
