@@ -9,13 +9,13 @@ export const metadata = {
 export default function RootLayout({ children }){
   return (
     <html lang="es">
-      <body>
-        <header className="border-b bg-white">
+      <body className="bg-fondo text-texto">
+        <header className="border-b border-borde bg-superficie">
           <nav className="mx-auto flex max-w-4xl items-center gap-6 p-4">
-            <Link href="/" className="text-xl font-bold">
+            <Link href="/" className="text-xl font-bold text-marca">
               Sonora
             </Link>
-            <Link href="/buscar" className="hover:underline">
+            <Link href="/buscar" className="text-suave hover:text-texto">
               Buscar
             </Link>
           </nav>
@@ -23,5 +23,5 @@ export default function RootLayout({ children }){
         <main className="mx-auto max-w-4xl p-4">{children}</main>
       </body>
     </html>
-  )
+  );
 }
