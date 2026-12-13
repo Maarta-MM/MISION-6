@@ -19,6 +19,9 @@ export default function RootLayout({ children }){
             <Link href="/buscar" className="text-suave hover:text-texto">
               Buscar
             </Link>
+            <Link href="/perfil" className="text-suave hover:text-texto">
+              perfiles
+            </Link>
           </nav>
         </header>
         <main className="mx-auto max-w-4xl p-4">

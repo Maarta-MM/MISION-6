@@ -27,7 +27,15 @@ export default function TarjetaResena({ resena }) {
                 {"☆".repeat(5 - resena.nota)}
             </p>
             {resena.comentario && <p className="mt-1">{resena.comentario}</p>}
-            <p className="mt-2 text-sm text-suave">Por {resena.autor}</p>
+            <p className="mt-2 text-sm text-suave">
+                Por{" "}
+                <Link
+                    href={`/critico/${encodeURIComponent(resena.autor)}`}
+                    className="text-marca hover:underline"
+                >
+                    {resena.autor}
+                </Link>
+            </p>
             </div>
         </article>
     );
