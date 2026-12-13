@@ -22,6 +22,7 @@ export default function Tarjeta({item, children}) {
                 {item.preview && (
                     <audio 
                         controls 
+                        preload="none"
                         src = {item.preview}
                         className="mt-2 w-full"
                     />

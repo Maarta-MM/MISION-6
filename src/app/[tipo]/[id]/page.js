@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { buscarPorId } from "@/lib/api-itunes";
 import { obtenerResenasItem } from "@/lib/db";
 import TarjetaResena from "@/components/TarjetaResena";
+import Tarjeta from "@/components/Tarjeta";
 
 const TIPOS_VALIDOS = ["cancion", "album", "artista"];
 const ETIQUETAS = {cancion: "Canción", album: "Álbum", artista: "Artista"};
@@ -58,15 +59,19 @@ export default async function PaginaDetalle({params}) {
                     <h2 className="mb-3 text-xl font-semibold">
                         {tipo === "album" ? "Canciones" : "Álbumes"}
                     </h2>
-                    <ul className="space-y-2">
+                    <ul className="space-y-3">
                         {hijos.map((hijo) => (
                             <li key={hijo.id}>
+                            <Tarjeta
+                                item={tipo === "album" ? { ...hijo, portada: undefined } : hijo}
+                            >
                                 <Link
-                                    href={`/${hijo.tipo}/${hijo.id}`}
-                                    className="block rounded-lg border border-borde bg-superficie p-3 hover:border-marca"
+                                href={`/${hijo.tipo}/${hijo.id}`}
+                                className="mt-2 inline-block text-marca hover:underline"
                                 >
-                                    {hijo.nombre}
+                                Ver detalle y reseñar →
                                 </Link>
+                            </Tarjeta>
                             </li>
                         ))}
                     </ul>
