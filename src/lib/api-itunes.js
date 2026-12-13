@@ -10,7 +10,7 @@ const TIPOS = {
         entity: "song",
         esquema: esquemaCancionItunes,
         normalizar: (c) => ({
-            id: string(c.trackId),
+            id: String(c.trackId),
             tipo: "cancion",
             nombre: c.trackName,
             subtitulo: c.artistName,
@@ -23,7 +23,7 @@ const TIPOS = {
         entity: "album",
         esquema: esquemaAlbumItunes,
         normalizar: (a) => ({
-            id: string(a.collectionId),
+            id: String(a.collectionId),
             tipo: "album",
             nombre: a.collectionName,
             subtitulo: a.artworkUrl100,
@@ -34,7 +34,7 @@ const TIPOS = {
         entity: "musicArtist",
         esquema: esquemaArtistaItunes,
         normalizar: (a) => ({
-            id: string(a.artistId),
+            id: String(a.artistId),
             tipo: "artista",
             nombre: a.artistName,
             subtitulo: a.primaryGenreName ?? "",
@@ -50,7 +50,7 @@ export async function buscarContenido(termino, tipo){
     const parametros = ({
         term: termino,
         media: "music",
-        entity: "song",
+        entity: config.entity,
         limit: LIMITE,
         country: PAIS
     });

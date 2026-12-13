@@ -1,6 +1,10 @@
+"use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { esquemaBusqueda } from "../schemas/esquema";
+import { esquemaBusqueda } from "@/lib/esquemas";
+
+const estiloCampo = "rounded-lg border border-borde bg-superficie px-3 py-2 text-texto";
 
 export default function Busqueda({onBuscar}){
     const {register, handleSubmit, formState: {errors}} = useForm({
@@ -14,30 +18,33 @@ export default function Busqueda({onBuscar}){
     }
 
     return (
-        <form id="barraBusqueda" onSubmit={handleSubmit(onSubmit)} role="search" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} role="search" noValidate className="flex flex-wrap gap-2">
             <select 
-                id="tipoBusqueda" 
+                className={estiloCampo}
                 aria-label="Tipo de búsqueda"
                 {...register("tipo")}
             >
                 <option value="cancion">Canción</option>
+                <option value="album">Álbum</option>
                 <option value="artista">Artista</option>
             </select>
 
             <input 
-                id="contenidoBusqueda"
+                className={estiloCampo}
                 type="search" 
-                aria-label="Buscar canción o artista"
-                placeholder="Buscar canción o artista"
+                aria-label="Buscar canción, álbum o artista"
+                placeholder="Buscar canción, álbum o artista"
                 aria-invalid={!!errors.termino}
                 aria-describedby={errors.termino ? "error-termino": undefined} //Se lee: “si hay error, apunta a error-termino; si no, no pongas el atributo”.
                 {...register("termino")}
             />
 
-            <button id="botonBusqueda" type = "submit">Buscar</button>
+            <button className="rounded-lg bg-marca-fuerte px-4 py-2 text-white hover:opacity-90" type = "submit">
+                Buscar
+            </button>
 
             {errors.termino && (
-                <p id="error-termino" role="alert" className="errorBusqueda">
+                <p id="error-termino" role="alert" className="w-full text-sm text-peligro">
                     {errors.termino.message}
                 </p>
             )}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "./globals.css";
+import Providers from "@/components/Providers";
 
 export const metadata = {
   title: "Sonora",
@@ -20,7 +21,9 @@ export default function RootLayout({ children }){
             </Link>
           </nav>
         </header>
-        <main className="mx-auto max-w-4xl p-4">{children}</main>
+        <main className="mx-auto max-w-4xl p-4">
+          <Providers>{children}</Providers>
+        </main>
       </body>
     </html>
   );
