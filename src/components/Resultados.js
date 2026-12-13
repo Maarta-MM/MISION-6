@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { buscarApiPropia } from "@/lib/api-cliente";
 import Mensaje from "@/components/Mensaje"
 import Tarjeta from "@/components/Tarjeta"
+import Link from "next/link";
 
 export default function Resultados({consulta}) {
     const {data, isLoading, isError} = useQuery({
@@ -21,7 +22,14 @@ export default function Resultados({consulta}) {
     return (
         <section className="space-y-4">
             {data.map((item) => (
-                <Tarjeta key={item.id} item={item} />
+                <Tarjeta key={item.id} item={item}>
+                    <Link
+                        href={`/${item.tipo}/${item.id}`}
+                        className="mt-3 inline-block text-marca hover:underline"
+                    >
+                        → Ver detalle 
+                    </Link>
+                </Tarjeta>
             ))}
         </section>       
     ); 

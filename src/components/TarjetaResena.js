@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function TarjetaResena({ resena }) {
     return (
         <article className="flex gap-4 rounded-xl border border-borde bg-superficie p-4 shadow-sm">
@@ -9,7 +11,14 @@ export default function TarjetaResena({ resena }) {
             />
             )}
             <div>
-            <h2 className="font-semibold">{resena.nombre}</h2>
+            <h2 className="font-semibold">
+                <Link
+                    href={`/${resena.tipo}/${resena.idItem}`}
+                    className="hover:underline"
+                >
+                    {resena.nombre}
+                </Link>
+            </h2>
             <p className="text-sm text-suave">
                 {resena.artista} · {resena.tipo === "cancion" ? "Canción" : "Álbum"}
             </p>
