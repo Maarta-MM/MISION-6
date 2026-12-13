@@ -20,7 +20,7 @@ export default function RootLayout({ children }){
               Buscar
             </Link>
             <Link href="/perfil" className="text-suave hover:text-texto">
-              perfiles
+              Perfiles
             </Link>
           </nav>
         </header>

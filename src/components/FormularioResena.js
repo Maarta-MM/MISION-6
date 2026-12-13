@@ -24,7 +24,6 @@ export default function FormularioResena({item}){
     const mutacion = useMutation({
         mutationFn: guardarResena,
         onSuccess: () => {
-            reset();
             router.refresh();
         },
     });

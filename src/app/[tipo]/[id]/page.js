@@ -82,7 +82,7 @@ export default async function PaginaDetalle({params}) {
             {tipo !== "artista" && (
                 <section>
                     <h2 className="mb-3 text-xl font-semibold">Reseñas</h2>
-                    <FormularioResena item={principal} />
+                    <FormularioResena key={resenas.length} item={principal} />
                     {resenas.length === 0 ? (
                         <p className="text-suave">Aún no hay reseñas. ¡Sé la primera!</p>
                     ) : (

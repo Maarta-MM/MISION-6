@@ -8,12 +8,12 @@ export default async function LayoutPerfiles({children}) {
     return (
         <div className="flex flex-col gap-6 md:flex-row">
             <aside className="md:w-56 md:shrink-0">
-                <h2 className="mb-3 text-lg font-semibold">Críticos</h2>
+                <h2 className="mb-3 text-lg font-semibold">Perfiles</h2>
                 <ul className="space-y-1">
                 {autores.map((autor) => (
                     <li key={autor}>
                     <Link
-                        href={`/critico/${encodeURIComponent(autor)}`} //"María José" pasa a "Mar%C3%ADa%20Jos%C3%A9"
+                        href={`/perfil/${encodeURIComponent(autor)}`} //"María José" pasa a "Mar%C3%ADa%20Jos%C3%A9"
                         className="block rounded-lg px-3 py-2 text-suave hover:bg-superficie hover:text-texto"
                     >
                         {autor}
