@@ -4,6 +4,7 @@ import { buscarPorId } from "@/lib/api-itunes";
 import { obtenerResenasItem } from "@/lib/db";
 import TarjetaResena from "@/components/TarjetaResena";
 import Tarjeta from "@/components/Tarjeta";
+import FormularioResena from "@/components/FormularioResena";
 
 const TIPOS_VALIDOS = ["cancion", "album", "artista"];
 const ETIQUETAS = {cancion: "Canción", album: "Álbum", artista: "Artista"};
@@ -18,7 +19,7 @@ export default async function PaginaDetalle({params}) {
 
     const {principal, hijos} = datos;
     const resenas = tipo === "artista" ? [] : await obtenerResenasItem(id);
-    const media = resenas > 0 ? resenas.reduce((total, r) => total + r.nota, 0) / resenas.length : 0;
+    const media = resenas.length > 0 ? resenas.reduce((total, r) => total + r.nota, 0) / resenas.length : 0;
 
     return (
         <article className="space-y-8">
@@ -80,7 +81,8 @@ export default async function PaginaDetalle({params}) {
 
             {tipo !== "artista" && (
                 <section>
-                <h2 className="mb-3 text-xl font-semibold">Reseñas</h2>
+                    <h2 className="mb-3 text-xl font-semibold">Reseñas</h2>
+                    <FormularioResena item={principal} />
                     {resenas.length === 0 ? (
                         <p className="text-suave">Aún no hay reseñas. ¡Sé la primera!</p>
                     ) : (

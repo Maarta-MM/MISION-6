@@ -5,18 +5,30 @@ export const esquemaBusqueda = z.object({
     tipo: z.enum(["cancion", "album", "artista"]),
 });
 
-export const esquemaResena = z.object({
-    autor: z.string().trim()
+const campoAutor = z.string().trim()
         .min(2, "El nombre del autor debe tener mínimo 2 caracteres")
-        .max(20, "El nombre del autor no puede tener más de 20 caracteres"),
-    idItem: z.string().min(1),
-    tipo: z.enum(["song", "album"]), //solo puede ser uno de estos dos
-    nota: z.coerce
+        .max(20, "El nombre del autor no puede tener más de 20 caracteres");
+
+const campoNota = z.coerce
         .number({ error: "La nota debe ser un número" })
         .int("La nota debe ser un número entero")
         .min(1, "Mínimo 1")
-        .max(5, "Máximo 5"),
-    comentario: z.string().max(500, "Máximo 500 caracteres"),
+        .max(5, "Máximo 5");
+    
+const campoComentario = z.string().max(500, "Máximo 500 caracteres");
+
+export const esquemaFormularioResena = z.object({
+    autor: campoAutor,
+    nota: campoNota,
+    comentario: campoComentario,
+});
+
+export const esquemaResena = z.object({
+    autor: campoAutor,
+    idItem: z.string().min(1),
+    tipo: z.enum(["song", "album"]), //solo puede ser uno de estos dos
+    nota: campoNota,
+    comentario: campoComentario,
     nombre: z.string().min(1), // trackName en canciones, collectionName en álbumes
     artista: z.string().min(1),
     portada: z.string().optional(),  //puede fallar o no estar
