@@ -23,3 +23,27 @@ export const esquemaResena = z.object({
     preview: z.string().optional(),
     enlace: z.string().optional(), // trackViewUrl en canciones, collectionViewUrl en álbumes
 });
+
+export const esquemaCancionItunes = z.object({
+    trackId: z.number(),
+    trackName: z.string(),
+    artistName: z.string(),
+    artworkUrl100: z.string().optional(),
+    previewUrl: z.string().optional(),
+    trackViewUrl: z.string().optional(),
+});
+
+export const esquemaAlbumItunes = z.object({
+    collectionId: z.number(),
+    collectionName: z.string(),
+    artistName: z.string(),
+    artworkUrl100: z.string().optional(),
+    collectionViewUrl: z.string().optional(),
+});
+
+export const esquemaArtistaItunes = z.object({
+    artistId: z.number(),
+    artistName: z.string(),
+    primaryGenreName: z.string().optional(),
+    artistLinkUrl: z.string().optional(),
+});
