@@ -42,9 +42,6 @@ export default function FormularioResena({item}){
         });
     }
 
-    // guarda en "titulo", RHF lo leerá cuando haga falta
-    // noValidate hace que le diga al nav q deja a RHF y a Zod hacer las validaciones
-    // !! convierte a bool
     return (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="mb-6 space-y-4 rounded-xl border border-borde bg-superficie p-4">
             <h3 className="font-semibold">Escribe tu reseña</h3>
@@ -56,8 +53,8 @@ export default function FormularioResena({item}){
                 <input 
                     id="autor"
                     className={estiloCampo}
-                    aria-invalid={!!errors.titulo}
-                    aria-describedby={errors.titulo ? "error-autor": undefined}
+                    aria-invalid={!!errors.autor}
+                    aria-describedby={errors.autor ? "error-autor": undefined}
                     {...register("autor")}
                 /> 
                 {errors.autor && (

@@ -1,3 +1,18 @@
 {
-    "resenas": []
+  "resenas": [
+    {
+      "autor": "aceituna",
+      "idItem": "1894272112",
+      "tipo": "cancion",
+      "nota": 4,
+      "comentario": "EYA YAAAA EYA YA U A EYA YA",
+      "nombre": "LA GRACIOSA",
+      "artista": "Quevedo & Elvis Crespo",
+      "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/e5/bf/56e5bfea-2071-1224-1c62-f6119195a949/8718521173821.jpg/100x100bb.jpg",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/2d/c2/6a2dc234-d6ae-cc90-66d4-f783bea14f5e/mzaf_2192027966791797708.plus.aac.p.m4a",
+      "enlace": "https://music.apple.com/es/album/la-graciosa/1894271358?i=1894272112&uo=4",
+      "id": "rt7fxkL7keo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,4 +1,4 @@
-import { normalize, string, z } from "zod";
+import { z } from "zod";
 import { esquemaCancionItunes, esquemaAlbumItunes, esquemaArtistaItunes } from "./esquemas";
 
 const URL_API = "https://itunes.apple.com/search";

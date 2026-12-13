@@ -26,7 +26,7 @@ export const esquemaFormularioResena = z.object({
 export const esquemaResena = z.object({
     autor: campoAutor,
     idItem: z.string().min(1),
-    tipo: z.enum(["song", "album"]), //solo puede ser uno de estos dos
+    tipo: z.enum(["cancion", "album"]), //solo puede ser uno de estos dos
     nota: campoNota,
     comentario: campoComentario,
     nombre: z.string().min(1), // trackName en canciones, collectionName en álbumes

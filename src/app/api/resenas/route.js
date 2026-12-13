@@ -18,7 +18,7 @@ export async function POST(request) {
     //leer
     let cuerpo;
     try{
-        cuerpo = await NextResponse.json();
+        cuerpo = await request.json();
     } catch (error) {
         return NextResponse.json(
             { error: "El cuerpo de la petición no es un JSON válido" },
