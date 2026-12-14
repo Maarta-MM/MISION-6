@@ -30,7 +30,7 @@ export default function TarjetaResena({ resena }) {
             <p className="mt-2 text-sm text-suave">
                 Por{" "}
                 <Link
-                    href={`/critico/${encodeURIComponent(resena.autor)}`}
+                    href={`/perfil/${encodeURIComponent(resena.autor)}`}
                     className="text-marca hover:underline"
                 >
                     {resena.autor}

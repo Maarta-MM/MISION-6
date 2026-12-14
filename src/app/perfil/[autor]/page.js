@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { obtenerResenasAutor } from "@/lib/db";
 import TarjetaResena from "@/components/TarjetaResena";
 
-export async function generarMetadata({params}) {
+export async function generateMetadata({params}) {
     const {autor} = await params;
     return {title: `${decodeURIComponent(autor)} · Sonora`};
 }

@@ -64,6 +64,32 @@
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a4/cc/e2/a4cce267-f3bf-8641-dff7-21bce4cde095/mzaf_4026004820126345003.plus.aac.p.m4a",
       "enlace": "https://music.apple.com/es/album/sabor-a-m%C3%AD/409180709?i=409180757&uo=4",
       "id": "lcU-AeffZNk"
+    },
+    {
+      "autor": "pichom",
+      "idItem": "1622286553",
+      "tipo": "cancion",
+      "nota": 5,
+      "comentario": "the goat",
+      "nombre": "712PM",
+      "artista": "Future",
+      "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f1/22/fa/f122fa93-684a-8762-6fe9-27014da7b979/196589131812.jpg/100x100bb.jpg",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/f0/f6/06f0f6b4-b631-14b2-8acc-697441fa301c/mzaf_15020212642263300302.plus.aac.p.m4a",
+      "enlace": "https://music.apple.com/es/album/712pm/1622286552?i=1622286553&uo=4",
+      "id": "3deJ3ngaLpw"
+    },
+    {
+      "autor": "aceituna",
+      "idItem": "6817338657",
+      "tipo": "cancion",
+      "nota": 5,
+      "comentario": "raih nau raih nau",
+      "nombre": "RIGHT NOW",
+      "artista": "Lucho RK",
+      "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1b/ca/0d/1bca0dcb-fa2d-df63-46c5-5accb98d45b3/1200220209156.jpg/100x100bb.jpg",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/a8/d0/3aa8d000-f304-1f1c-dca5-e32935d1d7a6/mzaf_11015221439813198002.plus.aac.p.m4a",
+      "enlace": "https://music.apple.com/es/album/right-now/6817338538?i=6817338657&uo=4",
+      "id": "1QGeyibdDcA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
