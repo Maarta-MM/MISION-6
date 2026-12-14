@@ -22,8 +22,10 @@ export async function obtenerResenas() {
 }
 
 export async function obtenerResenasItem(idItem) {
-    const todas = await obtenerResenas();
-    return todas.filter((r) => r.idItem === idItem);
+    const parametros = new URLSearchParams({ idItem });
+    const respuesta = await fetch(`${URL_FAVORITAS}?${parametros}`, {cache: "no-store"});
+    if (!respuesta.ok) throw new Error("No se pudieron cargar las reseñas");
+    return await respuesta.json();
 }
 
 export async function obtenerResenasAutor(autor){

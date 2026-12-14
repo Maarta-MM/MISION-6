@@ -7,6 +7,7 @@ export async function GET(){
         const resenas = await obtenerResenas();
         return NextResponse.json(resenas);
     } catch (error){
+        console.error("Error al cargar las reseñas:", error);
         return NextResponse.json(
             { error: "No se pudieron cargar las reseñas" },
             {status: 500}
@@ -20,6 +21,7 @@ export async function POST(request) {
     try{
         cuerpo = await request.json();
     } catch (error) {
+        console.error("JSON malformado en POST /api/resenas:", error);
         return NextResponse.json(
             { error: "El cuerpo de la petición no es un JSON válido" },
             {status: 400}
@@ -40,7 +42,8 @@ export async function POST(request) {
     try {
         const creada = await agregarResena(resultado.data);
         return NextResponse.json(creada, {status: 201});
-    }catch (error){
+    } catch (error){
+        console.error("Error al guardar la reseña:", error);
         return NextResponse.json(
             {error: "No se pudo guardar la reseña"},
             {status: 500}

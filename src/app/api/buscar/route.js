@@ -22,6 +22,7 @@ export async function GET(request) {
         const items = await buscarContenido(resultado.data.termino, resultado.data.tipo);
         return NextResponse.json(items);
     } catch (error){
-        return NextResponse.json({error: "No se pudo consultar iTunes"}, {status: 500});
+        console.error("Error al consultar iTunes:", error);
+        return NextResponse.json({error: "No se pudo consultar iTunes"}, {status: 502});
     }
 }
